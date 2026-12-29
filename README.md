@@ -22,11 +22,12 @@ Dabei gelten drei Grundsätze:
 
 | Datei | Wofür |
 | --- | --- |
-| [`projektanweisungen.md`](projektanweisungen.md) | 75 Regeln für das Claude-Projekt. Das Herzstück. |
+| [`projektanweisungen.md`](projektanweisungen.md) | 76 Regeln für das Claude-Projekt. Das Herzstück. |
 | [`steuerzentrale.md`](steuerzentrale.md) | Vorlage für das Nachschlage-Dokument: Aufbau, Lerngruppen, Termine |
 | [`klassenorganisation.md`](klassenorganisation.md) | Regeln für Klassenrat, Ausflüge, Newsletter und Nacharbeiten |
 | [`fachmodule/`](fachmodule) | Französisch, Gesellschaft, Geographie, Kunst und eine leere Vorlage |
 | [`vorlagen/`](vorlagen) | Lerngruppenprofil, Stoffverteilungsplan, Logbuch, Verlaufsplan, Prüfstation, interkultureller Kalender |
+| [`skills/`](skills) | Abläufe für Claude: Stundenpaket, Prüfstation, Reflexion, Rückblick |
 | [`dashboard/`](dashboard) | Übersichtsseite für Aufgaben, Entscheidungen, Lerngruppen und Klassenorganisation |
 
 ## So wird es eingerichtet
@@ -53,7 +54,7 @@ Lehrwerke, Lehrkräftefassungen, Arbeitshefte, Klausurvorschläge und gekaufte M
 
 ## Nutzung
 
-Alle Rechte vorbehalten. Dieses Repository steht bewusst unter keiner freien Lizenz: Du kannst es ansehen, für eine Weiterverwendung oder Veröffentlichung brauchst du vorher eine Erlaubnis.
+Alle Rechte vorbehalten. Dieses Repository steht bewusst unter keiner freien Lizenz: Du kannst es ansehen, für eine Weiterverwendung oder Veröffentlichung brauchst du vorher eine Erlaubnis. Ausnahme: Der Skill `rueckblick` ist angeregt durch `retro` von Matt Pocock, dessen MIT-Lizenz in [`skills/rueckblick/LICENSE-retro.txt`](skills/rueckblick/LICENSE-retro.txt) liegt.
 
 ## Stand
 

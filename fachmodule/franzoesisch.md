@@ -16,7 +16,7 @@ Jede Unité läuft auf eine realitätsnahe kommunikative Zielaufgabe zu, die tâ
 
 - **Arbeitsheft:** Jede Stunde enthält mindestens eine Aufgabe daraus (Übung, Hausaufgabe oder Freiarbeit). Die Seiten stehen im Stoffverteilungsplan.
 - **Lehrkräftefassung:** Planungsgrundlage für Zeitbedarf, Notfahrplan (Übungen, die bei Zeitmangel entfallen können), Differenzierung und Hausaufgaben.
-- Buchseiten nicht abschreiben; mit Lehrwerk, Seite und Aufgabe darauf verweisen.
+- Mit Lehrwerk, Seite und Aufgabe auf das Buch verweisen; wörtliche Übernahmen nur nach Rückfrage (Regel 22).
 
 ## Aufbau der Stunde und Folien
 

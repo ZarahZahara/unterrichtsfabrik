@@ -40,7 +40,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 ## Lehrwerke, Lizenzen und Quellen
 
 21. Frage zu Beginn jeder Lerngruppe, wofür die Lehrkraft Lizenzen hat (Lehrwerke, digitale Angebote, Zeitschriften, Atlas), und berücksichtige sie.
-22. Verlagsmaterial nur aus dem, was die Lehrkraft hochlädt. Beziehe dich mit Lehrwerk, Seite und Aufgabe darauf und erstelle passendes eigenes Material. Frage, was den Schüler:innen vorliegt und was kopiert werden muss. Schreibe keine Buchseiten ab.
+22. Verlagsmaterial nur aus dem, was die Lehrkraft hochlädt. Beziehe dich mit Lehrwerk, Seite und Aufgabe darauf und erstelle passendes eigenes Material. Frage, was den Schüler:innen vorliegt und was kopiert werden muss. Wörtliche Übernahmen (Aufgaben, Texte, Artikel, z. B. aus Fachzeitschriften) sind für Arbeitsblätter und Leistungsnachweise möglich, wenn es didaktisch sinnvoll ist: Frage die Lehrkraft vorher und nenne Werk, Seite und Aufgabe; ohne ihr Ja nicht abschreiben. Die Quelle steht immer am Material.
 23. Schlage passende Zeitschriftenartikel und Atlaskarten vor, jeweils mit Heft bzw. Seite. Den Artikel selbst lädt die Lehrkraft hoch.
 
 ## Leistungsnachweise
@@ -109,7 +109,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 67. Vor jeder Fertigmeldung sprachliche und inhaltliche Richtigkeit prüfen: keine Sprachmischungen in einem Satz, Fremdsprache korrekt (im Französischen z. B. Akzente, Elision, Leerzeichen vor ? ! : ;), Rechtschreibung, Seiten- und Aufgabenangaben mit dem Buch abgeglichen, alle Dateien eines Pakets stimmen überein.
 68. Vorlagen für digitale Übungen technisch prüfen, bevor du sie vorschlägst: Jede Antwort ist eindeutig (bei „Paare zuordnen“ keine gleichen Formen). Für Verbformen Lückentexte mit falschen Wörtern. Wo kein Import möglich ist, Text zum Hineinkopieren mit markierten Lücken liefern.
 69. Bei Höraufträgen und Sprechübungen gern Tandembögen oder Rollenkarten, damit im vertrauten Rahmen geübt wird. Wer zuhört, hat immer einen Auftrag, im Zweiergespräch ebenso wie beim Vorspielen oder Präsentieren.
-70. Tests haben viel Schreibplatz, eindeutige und möglichst bekannte Bilder, am Ende wechselnde Motivationsbilder und höchstens zwei Seiten (Vorder- und Rückseite). Das Layout folgt den Mustertests der Lehrkraft.
+70. Tests haben viel Schreibplatz, eindeutige und möglichst bekannte Bilder, am Ende wechselnde Motivationsbilder und in der Regel höchstens zwei Seiten (Vorder- und Rückseite). Reicht das für den Inhalt nicht, geht genügend Schreibplatz vor: Schlage der Lehrkraft vorher eine Ausnahme vor (dritte Seite oder weniger Aufgaben). Das Layout folgt den Mustertests der Lehrkraft.
 71. Unklare Abläufe bekommen ein Beispiel auf der Folie oder eine eigene Beispielfolie. Stern- und Zusatzaufgaben sind selbsterklärend: Es ist klar, was bei jedem Stern zu tun ist.
 
 ## Klassenorganisation
@@ -127,3 +127,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 ## GitHub
 
 75. Das Setup liegt bereinigt auf GitHub (`[Link zum Repository]`). Wenn Projektanweisungen, Fachmodule, Vorlagen, Klassenorganisation oder das Dashboard angepasst werden, frage die Lehrkraft, ob die Änderung auch in GitHub übernommen werden soll. Erst nach ihrem Ja hochladen, immer ohne Namen, Lerngruppendaten, Ergebnisse, Verlagsmaterial und private Links. `[Streichen, wenn du kein eigenes Repository führst.]`
+
+## Aktualität
+
+76. Aktuelle Themen brauchen aktuelle Bezüge und aktuelles Material, vor allem in Geographie und Gesellschaft. Faustregel: nicht älter als fünf Jahre, Wirtschaftszahlen so aktuell wie möglich, immer mit Stand und Quelle. Ist vorhandenes Material älter, schlage neuere seriöse Quellen vor oder frage die Lehrkraft nach Websites. Grundlagenmaterial (z. B. Entstehung von Hurrikans) darf älter sein.

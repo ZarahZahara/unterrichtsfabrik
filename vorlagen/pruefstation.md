@@ -18,7 +18,7 @@ Checkliste vor jeder Fertigmeldung, zusammengestellt aus den Projektanweisungen.
 - [ ] Schreibplatz, Schriftgröße und Kopfzeile stimmen (38, 55, 61).
 - [ ] Das Arbeitsblatt nennt keine Termine späterer Stunden (60).
 - [ ] Lösungen liegen auf einem eigenen Blatt (19).
-- [ ] Tests gibt es in A und B, höchstens zwei Seiten (43, 70).
+- [ ] Tests gibt es in A und B, in der Regel höchstens zwei Seiten, Ausnahmen abgesprochen (43, 70).
 
 **Folien**
 
