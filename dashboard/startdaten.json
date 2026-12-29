@@ -1,0 +1,25 @@
+{
+  "phases": {
+    "p1": {"order": 1, "name": "Steuerzentrale und Projektanweisungen", "status": "In Arbeit"},
+    "p2": {"order": 2, "name": "Wissensbasis: Pläne, Curriculum, Termine, Lehrwerke", "status": "Offen"},
+    "p3": {"order": 3, "name": "Stoffverteilungsplan der Pilotgruppe", "status": "Offen"},
+    "p4": {"order": 4, "name": "Stationen und Testwoche", "status": "Offen"},
+    "p5": {"order": 5, "name": "Ausweiten auf alle Fächer", "status": "Offen"}
+  },
+  "groups": {
+    "g1": {"order": 1, "name": "Jg. X", "subject": "Beispielfach", "levels": "E, G", "book": "", "planUrl": "", "logUrl": "", "pilot": true}
+  },
+  "tasks": {
+    "t1": {"order": 1, "who": "lehrkraft", "text": "Bildungsplan und Curriculum hochladen", "done": false},
+    "t2": {"order": 2, "who": "claude", "text": "Stoffverteilungsplan entwerfen", "done": false}
+  },
+  "decisions": {
+    "d1": {"order": 1, "question": "Mit welcher Lerngruppe starten wir?", "options": "Am besten eine Gruppe, die du regelmäßig siehst.", "decision": ""}
+  },
+  "links": {
+    "l1": {"order": 1, "name": "Regeln, Termine, Profile", "where": "Steuerzentrale", "url": ""},
+    "l2": {"order": 2, "name": "Projektanweisungen und Fachmodule", "where": "Claude-Projekt", "url": ""}
+  },
+  "klasse": {},
+  "meta": {"info": {"updated": "", "next": "Projektanweisungen anpassen"}}
+}

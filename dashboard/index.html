@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unterrichtsfabrik Dashboard</title>
+<meta name="claude:search" content="Ein Dashboard für die Unterrichtsplanung eines Schulhalbjahres. Es zeigt den Fortschritt in fünf Phasen, Unterrichtsaufgaben als Kalender nach Fach, Datum und Stunde, allgemeine Aufgaben zum Abhaken, offene Entscheidungen, einen Bereich Klassenorganisation (Klassenrat, Ausflüge, Nacharbeiten, Newsletter), Lerngruppen und wo welche Bausteine liegen. Schlichtes Layout in Weiß, Schwarz und Zinnoberrot, ähnlich einem Projekt-Cockpit oder Kanban-Überblick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--mute:light-dark(#5b5652,#a89f99);--line:light-dark(#e6e1dd,#2c2420);--acc:light-dark(#ff4a1c,#ff6a42);--soft:light-dark(#fff1ec,#2a1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--acc);color:#fff}
+#top h1{font-size:clamp(40px,7vw,76px)}
+#top .sub{font-size:17px;margin:8px 0 26px;opacity:.92}
+#track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ph{background:rgba(0,0,0,.18);padding:12px 12px 14px;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.ph b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:30px;line-height:1}
+.ph span{font-size:14px;line-height:1.3}
+.ph i{font-style:normal;font-size:13px;margin-top:auto;opacity:.9}
+.ph.done{background:#111;color:#fff}
+.ph.now{background:#fff;color:#111}
+.ph.now i{color:var(--acc);font-weight:600;opacity:1}
+@media(max-width:640px){#track{grid-template-columns:minmax(0,1fr)}.ph{min-height:0;flex-direction:row;align-items:baseline;flex-wrap:wrap}.ph i{margin:0 0 0 auto}}
+#status{margin-top:14px;font-size:14px;opacity:.9}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <h1>Unterrichtsfabrik</h1>
+  <p class="sub" id="lead">Halbjahresplanung · Daten werden geladen …</p>
+  <div id="track" aria-label="Phasen"></div>
+  <p id="status"></p>
+ </div>
+</header>
+
+<style>
+#todo .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,40px)}
+#todo h3{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+#todo h3 small{font-weight:400;color:var(--mute);font-size:14px}
+ul.tasks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ul.tasks li{border-bottom:1px solid var(--line)}
+ul.tasks label{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;cursor:pointer;min-height:44px}
+ul.tasks input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
+ul.tasks li.ok span{color:var(--mute);text-decoration:line-through}
+form.add{display:flex;gap:8px;margin-top:12px}
+form.add input{flex:1;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+form.add button,.btn{background:var(--ink);color:var(--bg);border:0;padding:0 16px;min-height:44px;cursor:pointer;font-weight:600}
+</style>
+<style>
+#todo h3.part{font-size:22px;margin:0 0 4px}
+#todo .hint{margin:0 0 12px;font-size:14px;color:var(--mute)}
+#todo .gen{margin-bottom:clamp(30px,4vw,48px)}
+#fG{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#fG button{background:none;border:1px solid var(--line);color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer}
+#fG button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#cal h4{font-size:15px;font-weight:600;color:var(--mute);margin:18px 0 6px}
+#cal h4:first-child{margin-top:0}
+.dy{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border-top:2px solid var(--ink);padding:12px 0}
+.dt{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:28px;line-height:1}
+.dt small{display:block;font:14px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--mute)}
+.ls+.ls{margin-top:12px}
+.ls b{display:block}
+.ls ul.tasks,#tD{border-top:0}
+#todo li:last-child{border-bottom:0}
+#todo li label span{overflow-wrap:anywhere}
+#todo li small{color:var(--mute);font-size:14px}
+.by{border:1px solid var(--line);padding:0 6px;margin-right:6px;white-space:nowrap}
+#addF{flex-wrap:wrap;align-items:end;margin:0 0 clamp(26px,3vw,40px)}
+#addF label{font-size:14px;color:var(--mute);display:grid;gap:4px;flex:1 1 150px}
+#addF label.w{flex:1 1 100%}
+#addF select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+#addF input{width:100%}#addF :is(input,select,button){height:48px}
+#todo details{margin-top:24px;border-top:1px solid var(--line)}
+#todo summary{cursor:pointer;padding:12px 0;font-weight:600}
+@media(max-width:480px){.dy{grid-template-columns:62px minmax(0,1fr);gap:10px}.dt{font-size:24px}}
+</style>
+<section id="todo" class="band">
+ <div class="wrap">
+  <h2>Was jetzt zu tun ist</h2>
+  <form class="add" id="addF">
+   <label class="w" for="addT">Neue Aufgabe<input id="addT" type="text" placeholder="Was ist zu tun?"></label>
+   <label for="addG">Gehört zu<select id="addG"><option value="">Allgemein</option></select></label>
+   <label for="addD">Datum<input id="addD" type="date"></label>
+   <label for="addL">Stunde<input id="addL" type="text" placeholder="z. B. Stunde 4"></label>
+   <button type="submit">Hinzufügen</button>
+  </form>
+  <div class="gen">
+   <h3 class="part">Projekt und Vorbereitung</h3>
+   <p class="hint">Allgemeine Aufgaben, die zu keiner Lerngruppe gehören.</p>
+   <div class="cols">
+    <div><h3>Deine Aufgaben <small id="cS"></small></h3><ul class="tasks" id="tS"></ul></div>
+    <div><h3>Claudes Aufgaben <small id="cC"></small></h3><ul class="tasks" id="tC"></ul></div>
+   </div>
+  </div>
+  <h3 class="part">Unterricht <small id="cU"></small></h3>
+  <p class="hint">Sortiert nach dem Tag, an dem die Stunde stattfindet.</p>
+  <div id="fG" role="group" aria-label="Lerngruppe auswählen"></div>
+  <div id="cal"></div>
+  <details><summary>Erledigt <span id="cD"></span></summary><ul class="tasks" id="tD"></ul></details>
+ </div>
+</section>
+
+<style>
+#klasse .wrap{border-top:2px solid var(--line);padding-top:clamp(26px,4vw,48px)}
+#klasse{padding-top:0}
+#klasse .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,3vw,40px)}
+#klasse h3{font-size:18px;margin:0;display:flex;justify-content:space-between;gap:8px}
+#klasse h3 small{font-weight:400;color:var(--mute);font-size:14px}
+#klasse .hint{margin:2px 0 10px;font-size:14px;color:var(--mute)}
+#klasse form.add{flex-wrap:wrap;align-items:center}
+#klasse form.add input[type=text]{flex:1 1 100%}
+#klasse form.add label{font-size:14px;color:var(--mute)}
+#klasse li{display:flex;align-items:flex-start}
+#klasse li label{flex:1}
+#klasse li span{overflow-wrap:anywhere}
+#klasse li small{display:block;font-size:14px;color:var(--mute)}
+#klasse li small.late{color:var(--ink);font-weight:600}
+#klasse li button{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;min-height:44px;padding:0 4px;cursor:pointer}
+#kMsg{font-size:14px;min-height:22px;margin:12px 0 0}
+</style>
+<section id="klasse" class="band">
+ <div class="wrap">
+  <h2>Klassenorganisation</h2>
+  <div class="cols">
+   <div>
+    <h3>Klassenrat <small id="n-klassenrat"></small></h3>
+    <p class="hint">Themen, Anliegen und Absprachen</p>
+    <ul class="tasks" id="l-klassenrat"></ul>
+    <form class="add" data-area="klassenrat">
+     <input id="t-klassenrat" type="text" placeholder="Thema für den Klassenrat" aria-label="Klassenrat: neuer Eintrag">
+     <label for="d-klassenrat">Sitzung</label><input id="d-klassenrat" type="date">
+     <button type="submit">Hinzufügen</button>
+    </form>
+   </div>
+   <div>
+    <h3>Ausflüge <small id="n-ausflug"></small></h3>
+    <p class="hint">Termine und was dafür zu erledigen ist</p>
+    <ul class="tasks" id="l-ausflug"></ul>
+    <form class="add" data-area="ausflug">
+     <input id="t-ausflug" type="text" placeholder="Ausflug oder Schritt dafür" aria-label="Ausflüge: neuer Eintrag">
+     <label for="d-ausflug">Termin</label><input id="d-ausflug" type="date">
+     <button type="submit">Hinzufügen</button>
+    </form>
+   </div>
+   <div>
+    <h3>Nacharbeiten <small id="n-nacharbeit"></small></h3>
+    <p class="hint">Nach Regelverstößen oder Tickets. Ohne Namen, nur Nummern.</p>
+    <ul class="tasks" id="l-nacharbeit"></ul>
+    <form class="add" data-area="nacharbeit">
+     <input id="t-nacharbeit" type="text" placeholder="z. B. S07: Abschreibtext Handy" aria-label="Nacharbeiten: neuer Eintrag">
+     <label for="d-nacharbeit">Bis</label><input id="d-nacharbeit" type="date">
+     <button type="submit">Hinzufügen</button>
+    </form>
+   </div>
+   <div>
+    <h3>Newsletter <small id="n-newsletter"></small></h3>
+    <p class="hint">An Eltern und Klasse, möglichst alle zwei Wochen</p>
+    <ul class="tasks" id="l-newsletter"></ul>
+    <form class="add" data-area="newsletter">
+     <input id="t-newsletter" type="text" placeholder="Ausgabe oder Thema" aria-label="Newsletter: neuer Eintrag">
+     <label for="d-newsletter">Versand</label><input id="d-newsletter" type="date">
+     <button type="submit">Hinzufügen</button>
+    </form>
+   </div>
+  </div>
+  <p id="kMsg" role="status"></p>
+ </div>
+</section>
+
+<style>
+#dec{background:var(--soft)}
+.decs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.dc{background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:8px}
+.dc b{font-size:17px}
+.dc p{margin:0;font-size:15px;color:var(--mute)}
+.dc input{font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:auto}
+.dc.set input{border-color:var(--acc);font-weight:600}
+.saved{font-size:13px;color:var(--acc);min-height:18px}
+</style>
+<section id="dec" class="band">
+ <div class="wrap">
+  <h2>Offene Entscheidungen</h2>
+  <div class="decs" id="dL"></div>
+ </div>
+</section>
+
+<style>
+.grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gp{border-top:6px solid var(--ink);padding-top:12px}
+.gp.pilot{border-color:var(--acc)}
+.gp b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:28px;line-height:1.05;display:block}
+.gp dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.gp dt{color:var(--mute)}.gp dd{margin:0}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:13px;padding:2px 8px;margin-top:6px}
+</style>
+<section id="grp" class="band">
+ <div class="wrap">
+  <h2>Lerngruppen</h2>
+  <div class="grps" id="gL"></div>
+ </div>
+</section>
+
+<style>
+#where{background:#111;color:#f4efec}
+#where .muted{color:#a89f99}
+.wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 clamp(18px,3vw,40px)}
+.wi{border-top:1px solid #3a322e;padding:12px 0}
+.wi b{display:block}
+.wi a{color:#ff8a66;font-weight:600}
+#foot{font-size:14px;margin-top:22px}
+</style>
+<section id="where" class="band">
+ <div class="wrap">
+  <h2>Wo finde ich was?</h2>
+  <div class="wl" id="wL"></div>
+  <p id="foot" class="muted">Notizen und längere Texte stehen in der <a href="STEUERZENTRALE_LINK">Steuerzentrale (Dokument)</a>. Neue Inhalte für dieses Dashboard trägt Claude auf Zuruf ein.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+const st={phases:[],tasks:[],decisions:[],groups:[],links:[],klasse:[],meta:{}};
+let db=null;
+
+function drawPhases(){
+ const P=st.phases;
+ $('track').innerHTML=P.map(p=>{
+  const c=p.status==='Erledigt'?'done':(p.status==='In Arbeit'||p.status==='Wartet auf Lehrkraft')?'now':'';
+  return `<div class="ph ${c}"><b>${esc(p.order)}</b><span>${esc(p.name)}</span><i>${esc(p.status||'Offen')}</i></div>`;
+ }).join('');
+ const m=st.meta;
+ $('lead').textContent='Halbjahresplanung'+(m.updated?' · Stand '+m.updated:'');
+ const done=P.filter(p=>p.status==='Erledigt').length;
+ $('status').textContent=P.length?`${done} von ${P.length} Phasen erledigt`+(m.next?' · Als Nächstes: '+m.next:''):'';
+}
+const pad=n=>String(n).padStart(2,'0');
+const day=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?s:'';
+const todayIso=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());};
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const short=d=>`${d.slice(8)}.${d.slice(5,7)}.`;
+const link=t=>esc(t).replace(/https:\/\/[^\s),]+/g,u=>`<a href="${u}">Link öffnen</a>`);
+const gName=id=>{const g=st.groups.find(x=>x.id===id);return g?String(g.subject||'').split(/ · |,/)[0]+' '+(g.name||''):'Andere Lerngruppe';};
+const byDate=(a,b)=>(day(a.date)||'9999').localeCompare(day(b.date)||'9999')||(a.order||0)-(b.order||0);
+let filter='';
+const row=(t,extra)=>`<li class="${t.done?'ok':''}"><label><input type="checkbox" data-id="${esc(t.id)}" ${t.done?'checked':''}><span>${extra||''}${link(t.text)}</span></label></li>`;
+function drawCal(U){
+ const ids=st.groups.map(g=>g.id).filter(id=>U.some(t=>t.group===id));
+ if(filter&&!ids.includes(filter))filter='';
+ $('fG').innerHTML=ids.length?[['','Alle'],...ids.map(i=>[i,gName(i)])].map(([i,n])=>`<button type="button" data-g="${esc(i)}" aria-pressed="${i===filter}">${esc(n)}</button>`).join(''):'';
+ const T=U.filter(t=>!filter||t.group===filter).sort(byDate),today=todayIso();
+ const days=new Map();
+ for(const t of T){const d=day(t.date);if(!days.has(d))days.set(d,new Map());const m=days.get(d),k=t.group+'|'+(t.lesson||'');if(!m.has(k))m.set(k,[]);m.get(k).push(t);}
+ let month='',h='';
+ for(const [d,m] of days){
+  const mm=d?MO[+d.slice(5,7)-1]+' '+d.slice(0,4):'Noch ohne Datum';
+  if(mm!==month){month=mm;h+=`<h4>${mm}</h4>`;}
+  const wd=d?WD[new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)).getDay()]:'';
+  h+=`<div class="dy"><div class="dt">${d?`<small>${wd}</small>${short(d)}${d<today?'<small>vorbei</small>':d===today?'<small>heute</small>':''}`:'–'}</div><div>`;
+  for(const L of m.values())h+=`<div class="ls"><b>${esc(gName(L[0].group))}${L[0].lesson?' · '+esc(L[0].lesson):''}</b><ul class="tasks">${L.map(t=>row(t,t.who==='claude'?'<small class="by">Claude</small>':'')).join('')}</ul></div>`;
+  h+='</div></div>';
+ }
+ $('cal').innerHTML=h||'<p class="muted">Keine offenen Unterrichtsaufgaben.</p>';
+}
+function drawTasks(){
+ const open=st.tasks.filter(t=>!t.done),U=open.filter(t=>t.group);
+ $('cU').textContent=U.length+' offen';
+ drawCal(U);
+ for(const [who,ul,cnt] of [['lehrkraft','tS','cS'],['claude','tC','cC']]){
+  const T=open.filter(t=>!t.group&&(t.who==='claude')===(who==='claude')).sort(byDate);
+  $(cnt).textContent=T.length+' offen';
+  $(ul).innerHTML=T.length?T.map(t=>row(t,day(t.date)?`<small>${short(t.date)} </small>`:'')).join(''):'<li class="muted" style="padding:11px 2px">Nichts offen.</li>';
+ }
+ const D=st.tasks.filter(t=>t.done).sort((a,b)=>(b.order||0)-(a.order||0));
+ $('cD').textContent=`(${D.length})`;
+ $('tD').innerHTML=D.map(t=>row(t,t.who==='claude'?'<small class="by">Claude</small>':'')).join('');
+}
+function drawGroupOpts(){
+ const s=$('addG'),v=s.value;
+ s.innerHTML='<option value="">Allgemein</option>'+st.groups.map(g=>`<option value="${esc(g.id)}">${esc(gName(g.id))}</option>`).join('');
+ s.value=v;if(s.selectedIndex<0)s.value='';
+}
+function drawDecisions(){
+ const L=$('dL');
+ const focused=document.activeElement&&L.contains(document.activeElement)?document.activeElement.dataset.id:null;
+ if(focused) return;
+ L.innerHTML=st.decisions.length?st.decisions.map(d=>`<div class="dc ${d.decision?'set':''}"><b>${esc(d.question)}</b><p>${esc(d.options)}</p><input id="dec-${esc(d.id)}" data-id="${esc(d.id)}" type="text" value="${esc(d.decision||'')}" placeholder="Deine Entscheidung" aria-label="Entscheidung: ${esc(d.question)}"><div class="saved" id="sv-${esc(d.id)}"></div></div>`).join(''):'<p class="muted">Keine offenen Entscheidungen.</p>';
+}
+function drawGroups(){
+ $('gL').innerHTML=st.groups.length?st.groups.map(g=>{
+  const lk=(u,t)=>safe(u)?`<a href="${esc(safe(u))}">${t}</a>`:'<span class="muted">noch nicht angelegt</span>';
+  return `<div class="gp ${g.pilot?'pilot':''}"><b>${esc(g.name)}</b><span>${esc(g.subject)}</span>${g.pilot?'<br><span class="tag">Pilot</span>':''}<dl><dt>Niveaus</dt><dd>${esc(g.levels||'–')}</dd><dt>Lehrwerk</dt><dd>${esc(g.book||'–')}</dd><dt>Plan</dt><dd>${lk(g.planUrl,'Stoffverteilungsplan')}</dd><dt>Logbuch</dt><dd>${lk(g.logUrl,'öffnen')}</dd></dl></div>`;
+ }).join(''):'<p class="muted">Noch keine Lerngruppen eingetragen.</p>';
+}
+function drawLinks(){
+ $('wL').innerHTML=st.links.map(l=>`<div class="wi"><b>${esc(l.name)}</b>${safe(l.url)?`<a href="${esc(safe(l.url))}">${esc(l.where)}</a>`:`<span class="muted">${esc(l.where)}</span>`}</div>`).join('');
+}
+function drawKlasse(){
+ const today=todayIso();
+ for(const k of ['klassenrat','ausflug','nacharbeit','newsletter']){
+  const T=st.klasse.filter(t=>t.area===k).sort((a,b)=>(!!a.done-!!b.done)||(day(a.due)||'9999').localeCompare(day(b.due)||'9999')||(a.order||0)-(b.order||0));
+  $('n-'+k).textContent=T.length?`${T.filter(t=>!t.done).length} offen`:'';
+  $('l-'+k).innerHTML=T.length?T.map(t=>{
+   const d=day(t.due),late=d&&d<today&&!t.done;
+   const when=d?`<small class="${late?'late':''}">${d.slice(8)}.${d.slice(5,7)}.${d.slice(0,4)}${late?' · Termin vorbei':''}</small>`:'';
+   return `<li class="${t.done?'ok':''}"><label><input type="checkbox" data-id="${esc(t.id)}" ${t.done?'checked':''}><span>${esc(t.text)}${when}</span></label>${t.done?`<button type="button" data-del="${esc(t.id)}" aria-label="Löschen: ${esc(t.text)}">Löschen</button>`:''}</li>`;
+  }).join(''):'<li class="muted" style="padding:11px 2px">Noch nichts eingetragen.</li>';
+ }
+}
+const draw={klasse:drawKlasse,phases:drawPhases,tasks:drawTasks,decisions:drawDecisions,groups:()=>{drawGroups();drawGroupOpts();drawTasks();},links:drawLinks};
+
+function fail(msg){$('status').textContent=msg;}
+
+for(const i of ['cal','tS','tC','tD'])$(i).addEventListener('change',onTick);
+$('fG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.g;drawTasks();[...$('fG').children].find(x=>x.dataset.g===filter)?.focus();});
+function onTick(e){
+ const id=e.target.dataset.id;if(!id||!db)return;
+ db.doc('tasks/'+id).update({done:e.target.checked}).catch(()=>{e.target.checked=!e.target.checked;fail('Speichern hat nicht geklappt. Bitte noch einmal versuchen.');});
+}
+$('addF').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=$('addT').value.trim();if(!v||!db)return;
+ const max=Math.max(0,...st.tasks.map(t=>t.order||0));
+ db.doc('tasks/s'+Date.now()).set({who:'lehrkraft',text:v,done:false,order:max+1,group:$('addG').value,date:$('addD').value||'',lesson:$('addL').value.trim()}).then(()=>{for(const i of ['addT','addD','addL','addG'])$(i).value='';}).catch(()=>fail('Aufgabe konnte nicht gespeichert werden.'));
+});
+$('dL').addEventListener('change',e=>{
+ const id=e.target.dataset.id;if(!id||!db)return;
+ const v=e.target.value.trim();
+ db.doc('decisions/'+id).update({decision:v}).then(()=>{const s=$('sv-'+id);if(s)s.textContent='Gespeichert';e.target.parentElement.classList.toggle('set',!!v);}).catch(()=>fail('Entscheidung konnte nicht gespeichert werden.'));
+});
+$('dL').addEventListener('focusout',()=>setTimeout(drawDecisions,50));
+
+const kMsg=t=>{$('kMsg').textContent=t;};
+$('klasse').addEventListener('change',e=>{
+ const id=e.target.dataset.id;if(!id||!db)return;
+ kMsg('');
+ db.doc('klasse/'+id).update({done:e.target.checked}).catch(()=>{e.target.checked=!e.target.checked;kMsg('Speichern hat nicht geklappt. Bitte noch einmal versuchen.');});
+});
+$('klasse').addEventListener('click',e=>{
+ const id=e.target.dataset.del;if(!id||!db)return;
+ db.doc('klasse/'+id).delete().then(()=>kMsg('Eintrag gelöscht.')).catch(()=>kMsg('Löschen hat nicht geklappt. Bitte noch einmal versuchen.'));
+});
+$('klasse').addEventListener('submit',e=>{
+ e.preventDefault();
+ const area=e.target.dataset.area,T=$('t-'+area),D=$('d-'+area),v=T.value.trim();
+ if(!v){kMsg('Bitte zuerst einen Text eingeben.');T.focus();return;}
+ if(!db){kMsg('Die Daten sind gerade nicht erreichbar. Dein Text bleibt stehen.');return;}
+ const now=Date.now();
+ db.doc('klasse/k'+now).set({area,text:v,due:D.value||'',done:false,order:now}).then(()=>{T.value='';D.value='';kMsg('Gespeichert.');}).catch(()=>kMsg('Eintrag konnte nicht gespeichert werden.'));
+});
+
+async function start(){
+ const t=setTimeout(()=>fail('Die Daten brauchen gerade länger. Bitte die Seite später noch einmal öffnen.'),10000);
+ try{db=await window.claude?.use?.('db');}catch(e){db=null;}
+ if(!db){clearTimeout(t);fail('Die gespeicherten Daten sind in dieser Ansicht nicht erreichbar. Öffne das Dashboard angemeldet auf claude.ai oder in der Claude-App.');return;}
+ for(const c of ['phases','tasks','decisions','groups','links','klasse']){
+  db.collection(c).onSnapshot(s=>{
+   clearTimeout(t);
+   st[c]=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+   draw[c]();
+  },()=>{clearTimeout(t);fail('Daten konnten nicht geladen werden.');});
+ }
+ db.doc('meta/info').onSnapshot(s=>{st.meta=s.exists?s.data():{};drawPhases();},()=>{});
+}
+start();
+}
+</script>
+</body>
+</html>

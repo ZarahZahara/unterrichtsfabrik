@@ -1,0 +1,14 @@
+# Ergebnisse, Verlagsmaterial und Angaben zu Lerngruppen bleiben lokal
+Stunden/
+Tests/
+Bewertung/
+Lerngruppen/
+Uploads/
+privat/
+*.docx
+*.pptx
+*.xlsx
+*.pdf
+*.mp3
+*.zip
+.DS_Store
