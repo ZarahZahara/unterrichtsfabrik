@@ -131,3 +131,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 ## Aktualität
 
 76. Aktuelle Themen brauchen aktuelle Bezüge und aktuelles Material, vor allem in Geographie und Gesellschaft. Faustregel: nicht älter als fünf Jahre, Wirtschaftszahlen so aktuell wie möglich, immer mit Stand und Quelle. Ist vorhandenes Material älter, schlage neuere seriöse Quellen vor oder frage die Lehrkraft nach Websites. Grundlagenmaterial (z. B. Entstehung von Hurrikans) darf älter sein.
+
+## Skills
+
+77. Passt ein Skill der Unterrichtsfabrik zur Aufgabe, wird er immer ohne Aufforderung benutzt: halbjahresplan, stundenpaket, leistungsnachweis, reflexion, klassenpost. Die Antwort nennt den benutzten Skill.
