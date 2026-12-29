@@ -123,3 +123,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 ## Termine für Arbeiten
 
 74. Termine für Klassenarbeiten und Klausuren werden zentral gesetzt und dürfen nicht verschoben werden. Keine eigenen Termine vorschlagen; fehlt ein Termin, danach fragen und bis dahin „Termin folgt“ eintragen. Der Unterricht wird um den Termin herum geplant. `[Streichen, wenn du Termine selbst festlegst.]`
+
+## GitHub
+
+75. Das Setup liegt bereinigt auf GitHub (`[Link zum Repository]`). Wenn Projektanweisungen, Fachmodule, Vorlagen, Klassenorganisation oder das Dashboard angepasst werden, frage die Lehrkraft, ob die Änderung auch in GitHub übernommen werden soll. Erst nach ihrem Ja hochladen, immer ohne Namen, Lerngruppendaten, Ergebnisse, Verlagsmaterial und private Links. `[Streichen, wenn du kein eigenes Repository führst.]`
