@@ -1,13 +1,13 @@
 ---
 name: "pruefstation"
-description: "Prüft fertiges Unterrichtsmaterial (Stundenpaket, Arbeitsblatt, Test, Klassenarbeit) vor der Freigabe. Nutzen vor jeder Fertigmeldung oder bei „Prüfstation“, „prüf das mal“, /pruefstation."
+description: "Pflicht vor jeder Übergabe an die Lehrkraft: prüft Unterrichtsmaterial, Tests, Pläne und Klassenpost. Immer ausführen, bevor die Lehrkraft ein Ergebnis sieht, oder bei „Prüfstation“, „prüf das mal“, /pruefstation."
 ---
 
 # Prüfstation
 
 Die Prüfstation findet Fehler, bevor die Lehrkraft oder die Klasse sie findet. Geprüft wird das **fertige Blatt**: jede Seite als Bild, so wie sie gedruckt oder gezeigt wird. Ein Haken braucht einen **Beleg** (Datei und Seite oder Folie). Haken aus dem Verlaufsplan oder aus der Erstellung zählen nicht als Beleg.
 
-Die Freigabe gibt die Lehrkraft.
+Die Prüfstation ist Pflicht (33): Die Lehrkraft sieht kein Ergebnis, das nicht hier durchgelaufen ist. Bei einer kleinen Änderung prüfst du die geänderten Seiten und alles, was davon abhängt. Die Freigabe gibt die Lehrkraft.
 
 ## 1. Umfang und Maßstab
 
@@ -41,9 +41,11 @@ Hier liegen die Fehler, die beim Durchlesen unsichtbar bleiben.
 
 **Tests und Arbeiten:** A und B gleichwertig (43) · in der Regel höchstens zwei Seiten beim Test, Ausnahme nur abgesprochen, Layout nach dem Muster der Lehrkraft (70) · Punkte ergeben die Summe · Erwartungshorizont (28) · bei Arbeiten Checkliste zur Vorbereitung (27) und Quellen (24) · nur behandelter Stoff (56) · Termin von der Lehrkraft (74)
 
-**Richtigkeit:** Rechtschreibung, Fremdsprache, Fachinhalt (53, 67) · alle Dateien stimmen überein, auch Foliennummern im Verlaufsplan (41, 67) · Wordwall eindeutig (68)
+**Pläne und Klassenpost:** Wochentage passen zum Datum · nichts in Ferien oder auf Ausfalltagen · Termine, Kosten und Fristen stimmen mit der Quelle und untereinander überein · Platzhalter statt Kontodaten und Namen · dazu alle übrigen Punkte, die passen
 
-**Datenschutz und Rechte:** keine Namen, Fotos, Diagnosen (32, Ausnahmen im Profil) · nur Material, das die Lehrkraft hochgeladen hat, Quellen genannt (22, 24)
+**Richtigkeit:** Rechtschreibung, Fremdsprache, Fachinhalt (53, 67) · aktuelle Themen mit aktuellem Material, Zahlen mit Stand und Quelle (76) · alle Dateien stimmen überein, auch Foliennummern im Verlaufsplan (41, 67) · Wordwall eindeutig (68)
+
+**Datenschutz und Rechte:** keine Namen, Fotos, Diagnosen (32, Ausnahmen im Profil) · nur Material, das die Lehrkraft hochgeladen hat, Quellen genannt, wörtliche Übernahmen nur mit dem Ja der Lehrkraft (22, 24)
 
 Dazu alles Fachspezifische aus Fachmodul und Profil.
 
