@@ -15,7 +15,7 @@ Stundenpaket erstellen → Prüfstation → Freigabe durch die Lehrkraft → Unt
 Dabei gelten drei Grundsätze:
 
 1. **Der Ablauf ist für alle Fächer gleich.** Fachspezifisch ist nur ein Fachmodul pro Fach.
-2. **Nichts steht doppelt.** Was sich bewegt (Aufgaben, Entscheidungen, Status), steht nur im Dashboard. Was man nachliest (Regeln, Termine, Profile), steht in der Steuerzentrale.
+2. **Nichts steht doppelt.** Was sich bewegt (Aufgaben, Entscheidungen, Status), steht nur im Dashboard. Regeln stehen nur in den Projektanweisungen, Fachmodule und Profile nur in den Projektdateien. Die Steuerzentrale enthält Aufbau, Termine und Übersichten und verweist auf den Rest.
 3. **Aus jeder Rückmeldung wird eine Regel.** So wird das Setup mit jeder Stunde passender.
 
 ## Inhalt

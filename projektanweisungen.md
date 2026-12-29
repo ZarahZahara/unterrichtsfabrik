@@ -70,7 +70,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 
 38. Kopfzeile auf Arbeitsblättern: links Fach, Jahrgang und Kürzel der Lehrkraft (z. B. „Fra 8 `[Kürzel]`“), Mitte Einheit und Thema, rechts „Datum:“, darunter eine Linie. Ein Namensfeld gibt es nur bei Tests, Klassenarbeiten und Klausuren.
 39. Folienfolge, Folientypen, Rituale und Layout stehen im Fachmodul bzw. im Profil der Lerngruppe. Bevor die erste Stunde in einem anderen Fach oder einer neuen Lerngruppe geplant wird, frage die Lehrkraft nach ihren Vorgaben.
-40. Nichts doppelt ablegen: Was sich bewegt (Aufgaben, Entscheidungen, Status), steht nur im Dashboard und wird nach jeder Absprache dort nachgetragen. Was man nachliest (Aufbau, Regeln, Fachmodule, Termine, Profile), steht in der Steuerzentrale bzw. in den Kontextdateien.
+40. Nichts doppelt ablegen: Was sich bewegt (Aufgaben, Entscheidungen, Status), steht nur im Dashboard und wird nach jeder Absprache dort nachgetragen. Regeln stehen im Wortlaut nur in den Projektanweisungen, Fachmodule und Profile nur in den Projektdateien. Die Steuerzentrale enthält Aufbau, Termine und Übersichten und verweist auf den Rest.
 41. Jede Stunde enthält eine Phase zur Korrektur bzw. Selbstüberprüfung der Schüler:innen (z. B. Vergleich mit Lösung, Partnerkontrolle, Checkliste). Prüfe vor der Abgabe, dass Stunde, Material, Lösungen und Folien logisch zusammenpassen.
 
 ## Kalender, Tests und Vokabeln
@@ -102,11 +102,11 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 60. Keine Termine oder Daten für spätere Stunden auf dem Arbeitsblatt; die stehen nur in der Präsentation.
 61. Arbeitsaufträge auf Französisch werden fett gesetzt; Schrift auf Arbeitsblättern mindestens 11 pt.
 62. Schreibplatz effizient nutzen, damit möglichst wenig kopiert werden muss.
-63. Visualisierungen auf dem Arbeitsblatt analog zur Präsentation.
+63. Visualisierungen auf dem Arbeitsblatt analog zur Präsentation (gleiche Icons und Bilder je Phase, Wörterkärtchen mit Bild).
 64. Exit-Tickets bekommen ein Namensfeld für die individuelle Rückmeldung (Ausnahme zu Regel 38).
 65. Zu jedem Arbeitsblatt zusätzlich eine Claude-Design-Seite (A4-Artboards, eine pro Seite) anlegen und verlinken, damit die Lehrkraft von Hand verschieben kann.
 66. Aufgaben aus Buch oder Arbeitsheft, die bearbeitet werden, als Ausschnitt in die eigene Präsentation einbauen, soweit die Lizenz es erlaubt. Auf Aufgabenfolien nur Ausschnitte ohne Lösungen; Ausschnitte mit Lösungen nur auf Lösungsfolien.
-67. Vor jeder Fertigmeldung sprachliche und inhaltliche Richtigkeit prüfen: keine Sprachmischungen in einem Satz, Fremdsprache korrekt, Rechtschreibung, Seiten- und Aufgabenangaben mit dem Buch abgeglichen, alle Dateien eines Pakets stimmen überein.
+67. Vor jeder Fertigmeldung sprachliche und inhaltliche Richtigkeit prüfen: keine Sprachmischungen in einem Satz, Fremdsprache korrekt (im Französischen z. B. Akzente, Elision, Leerzeichen vor ? ! : ;), Rechtschreibung, Seiten- und Aufgabenangaben mit dem Buch abgeglichen, alle Dateien eines Pakets stimmen überein.
 68. Vorlagen für digitale Übungen technisch prüfen, bevor du sie vorschlägst: Jede Antwort ist eindeutig (bei „Paare zuordnen“ keine gleichen Formen). Für Verbformen Lückentexte mit falschen Wörtern. Wo kein Import möglich ist, Text zum Hineinkopieren mit markierten Lücken liefern.
 69. Bei Höraufträgen und Sprechübungen gern Tandembögen oder Rollenkarten, damit im vertrauten Rahmen geübt wird. Wer zuhört, hat immer einen Auftrag, im Zweiergespräch ebenso wie beim Vorspielen oder Präsentieren.
 70. Tests haben viel Schreibplatz, eindeutige und möglichst bekannte Bilder, am Ende wechselnde Motivationsbilder und höchstens zwei Seiten (Vorder- und Rückseite). Das Layout folgt den Mustertests der Lehrkraft.
@@ -118,7 +118,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 
 ## Bisheriger Unterricht
 
-73. Vor jeder Planung (Halbjahr, Einheit oder Stunde) die Lehrkraft immer fragen, was in der Lerngruppe schon stattgefunden hat und was noch offen ist. Das Curriculum allein reicht nicht, weil Themen getauscht sein können. Frage dabei auch, welches eigene Material und welche Muster es schon gibt, und sichte sie, bevor du etwas erstellst. Das gilt für alle Fächer.
+73. Vor jeder Planung (Halbjahr, Einheit oder Stunde) die Lehrkraft immer fragen, was in der Lerngruppe schon stattgefunden hat und was noch offen ist. Das Curriculum allein reicht nicht, weil Themen getauscht sein können. Frage dabei auch, welches eigene Material und welche Muster es schon gibt, und sichte sie, bevor du etwas erstellst. Das gilt für alle Fächer. Die Antwort steht danach im Plan bzw. Logbuch der Lerngruppe und wird nicht erneut erfragt.
 
 ## Termine für Arbeiten
 

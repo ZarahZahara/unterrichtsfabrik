@@ -45,4 +45,4 @@ Der Stoffverteilungsplan zählt in Stunden und nicht nur in Daten. Ändert sich 
 - Klassenorganisation: Fassung vom `[Datum]`
 - Fachmodule: `[Liste]`
 
-Nach jeder neuen Regel werden alle Orte im selben Zug nachgetragen: Projektanweisungen, Steuerzentrale und Dashboard.
+Der Wortlaut steht jeweils nur an einem Ort (Regel 40): Regeln in den Projektanweisungen, Fachmodule und Profile in den Projektdateien. Hier stehen nur Verweise. Entscheidungen kommen ins Dashboard.
