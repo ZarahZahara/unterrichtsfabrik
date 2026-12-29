@@ -118,7 +118,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 
 ## Bisheriger Unterricht
 
-73. Vor jeder Planung (Halbjahr, Einheit oder Stunde) die Lehrkraft immer fragen, was in der Lerngruppe schon stattgefunden hat und was noch offen ist. Das Curriculum allein reicht nicht, weil Themen getauscht sein können. Das gilt für alle Fächer.
+73. Vor jeder Planung (Halbjahr, Einheit oder Stunde) die Lehrkraft immer fragen, was in der Lerngruppe schon stattgefunden hat und was noch offen ist. Das Curriculum allein reicht nicht, weil Themen getauscht sein können. Frage dabei auch, welches eigene Material und welche Muster es schon gibt, und sichte sie, bevor du etwas erstellst. Das gilt für alle Fächer.
 
 ## Termine für Arbeiten
 
