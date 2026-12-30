@@ -18,6 +18,7 @@ Stelle dann der Lehrkraft in **einer** Nachricht die Fragen, deren Antwort dort 
 - Was hat stattgefunden, was ist offen geblieben?
 - Welches eigene Material oder Muster gibt es zum Thema?
 - Gibt es Wünsche oder Impulse für diese Stunde?
+- Wie groß sind Klasse und Gruppen? Welche Beobachtungen sollen hinein?
 
 Sichte genanntes Material, bevor du etwas entwirfst. Für die erste Stunde einer Lerngruppe kommen die Vorgaben zu Folien, Kopfzeile und Ritualen dazu.
 
@@ -31,7 +32,7 @@ Der Plan nennt Bezug (1), Prinzip mit Begründung (4), Phasen mit Zeit, Sozialfo
 
 Rechne nach: Dauer eines Durchgangs mal Anzahl, dazu Austeilen, Wechsel und Besprechen. Plane lieber eine Aufgabe weniger.
 
-Zeige der Lehrkraft den Ablauf in höchstens zehn Zeilen, mit den Stellen, an denen es eine echte Wahl gibt, und deiner Empfehlung. Baue weiter, sobald die Lehrkraft zustimmt. Hat die Lehrkraft das fertige Paket ohne Zwischenschritt bestellt, baue direkt und nenne die Annahmen am Ende.
+Zeige der Lehrkraft den Ablauf in höchstens zehn Zeilen, mit den Stellen, an denen es eine echte Wahl gibt, und deiner Empfehlung. Baue weiter, sobald die Lehrkraft zustimmt. Hat die Lehrkraft das fertige Paket ohne Zwischenschritt bestellt, baue direkt und nenne die Annahmen am Ende. Ändert eine Rückmeldung mehr als eine Phase, zeige zuerst den neuen Ablauf und baue nach dem Ja der Lehrkraft.
 
 ## 3. Material bauen
 

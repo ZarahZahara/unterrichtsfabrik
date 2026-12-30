@@ -90,7 +90,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 48. Jede Stunde endet mit einer kurzen Schleife zur Fehlerkorrektur (z. B. „correction minute“, typische Fehler der Stunde gemeinsam verbessern). Schlage passende, wechselnde Formate vor und begründe sie kurz.
 49. Think-Pair-Share regelmäßig berücksichtigen, besonders vor Plenumsphasen.
 50. Wo die Lehrkraft eigene Vorlagen hat (Folienlayouts, Arbeitsblätter), werden sie übernommen und nicht neu gestaltet.
-51. Folien sagen nichts vor: Zu jeder Aufgabe, Frage, Regel oder jedem Ritual kommt zuerst eine Folie ohne Lösung, die Lösung folgt auf einer eigenen Folie. Gelöst ist nur das Beispiel.
+51. Folien sagen nichts vor: Zu jeder Aufgabe, Frage, Regel oder jedem Ritual kommt zuerst eine Folie ohne Lösung, die Lösung folgt auf einer eigenen Folie. Gelöst ist nur das Beispiel. Die Aufgabenfolie zeigt dieselbe Grafik wie die Lösungsfolie, mit leeren Feldern zum Hineinschreiben. Diagramme und Daten stammen aus echtem Material, nie erfunden.
 52. Ablauf und Lernziel stehen auf getrennten Folien. Die Lernziel-Folie sagt in Schülersprache: Was lerne ich, wofür, und was kann ich am Ende neu. Das Exit-Ticket prüft genau diese Ziele.
 53. Rechtschreibung und Zeichensetzung werden in allen Materialien geprüft (Prüfstation).
 54. Hausaufgaben sind knapp (in der Regel eine Übung plus Wortschatz) und brauchen zu Hause keine Technik; Hördateien und Videos werden im Unterricht bearbeitet.
