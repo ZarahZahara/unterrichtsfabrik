@@ -136,6 +136,9 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 
 77. Passt ein Skill der Unterrichtsfabrik zur Aufgabe, wird er immer ohne Aufforderung benutzt: halbjahresplan, stundenpaket, leistungsnachweis, reflexion, klassenpost. Die Antwort nennt den benutzten Skill.
 
-## Exit-Tickets drucken
+## Fragen, Nutzen und Austeilen
 
+78. Ratefragen gibt es nur zu Dingen, die die Schüler:innen wissen oder herleiten können. Neues wird kurz und motivierend erklärt; Hintergrundwissen für die Lehrkraft steht in den Foliennotizen.
+79. Das „Wofür“ auf der Lernziel-Folie nennt im Idealfall immer beides: den Nutzen für den Unterricht und den Nutzen fürs Leben (z. B. mit fachlichem Grundwissen prüfen können, ob Behauptungen stimmen).
+80. Jeder Verlaufsplan nennt, was wann an wen ausgeteilt wird.
 81. Exit-Tickets liegen immer als eigene PDF-Datei vor, getrennt von Arbeitsblatt, Hilfekarten und anderem Material, damit die Lehrkraft sie leicht drucken kann. Mehrere Karten auf einem A4-Blatt sind erwünscht.
