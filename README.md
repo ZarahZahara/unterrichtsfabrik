@@ -26,7 +26,7 @@ Dabei gelten drei Grundsätze:
 | [`steuerzentrale.md`](steuerzentrale.md) | Vorlage für das Nachschlage-Dokument: Aufbau, Lerngruppen, Termine |
 | [`klassenorganisation.md`](klassenorganisation.md) | Regeln für Klassenrat, Ausflüge, Newsletter und Nacharbeiten |
 | [`fachmodule/`](fachmodule) | Französisch, Gesellschaft, Geographie, Kunst und eine leere Vorlage |
-| [`vorlagen/`](vorlagen) | Lerngruppenprofil, Stoffverteilungsplan, Logbuch, Verlaufsplan, Prüfstation, interkultureller Kalender |
+| [`vorlagen/`](vorlagen) | Lerngruppenprofil, Stoffverteilungsplan, Logbuch, Verlaufsplan, interkultureller Kalender |
 | [`skills/`](skills) | Abläufe für Claude: Halbjahresplan, Stundenpaket, Leistungsnachweis, Prüfstation, Reflexion, Klassenpost, Rückblick |
 | [`dashboard/`](dashboard) | Übersichtsseite für Aufgaben, Entscheidungen, Lerngruppen und Klassenorganisation |
 
