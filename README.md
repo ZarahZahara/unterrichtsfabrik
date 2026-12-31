@@ -22,7 +22,7 @@ Dabei gelten drei Grundsätze:
 
 | Datei | Wofür |
 | --- | --- |
-| [`projektanweisungen.md`](projektanweisungen.md) | 77 Regeln für das Claude-Projekt. Das Herzstück. |
+| [`projektanweisungen.md`](projektanweisungen.md) | 78 Regeln für das Claude-Projekt. Das Herzstück. |
 | [`steuerzentrale.md`](steuerzentrale.md) | Vorlage für das Nachschlage-Dokument: Aufbau, Lerngruppen, Termine |
 | [`klassenorganisation.md`](klassenorganisation.md) | Regeln für Klassenrat, Ausflüge, Newsletter und Nacharbeiten |
 | [`fachmodule/`](fachmodule) | Französisch, Gesellschaft, Geographie, Kunst und eine leere Vorlage |

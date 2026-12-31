@@ -135,3 +135,7 @@ Dashboard: `[Link]` · Steuerzentrale: `[Link]`
 ## Skills
 
 77. Passt ein Skill der Unterrichtsfabrik zur Aufgabe, wird er immer ohne Aufforderung benutzt: halbjahresplan, stundenpaket, leistungsnachweis, reflexion, klassenpost. Die Antwort nennt den benutzten Skill.
+
+## Exit-Tickets drucken
+
+81. Exit-Tickets liegen immer als eigene PDF-Datei vor, getrennt von Arbeitsblatt, Hilfekarten und anderem Material, damit die Lehrkraft sie leicht drucken kann. Mehrere Karten auf einem A4-Blatt sind erwünscht.
