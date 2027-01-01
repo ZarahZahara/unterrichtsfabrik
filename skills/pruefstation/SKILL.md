@@ -33,7 +33,7 @@ Hier liegen die Fehler, die beim Durchlesen unsichtbar bleiben.
 
 ## 4. Checkliste
 
-**Planung:** Bildungsplan und Hauptintention (1, 45) · Prinzip begründet (4) · Vorwissen belegt oder erfragt (56, 73) · Selbstkontrolle und Fehlerkorrektur (41, 48) · Think-Pair-Share (49) · Texte mit vor, während, nach (58) · Auftrag für alle, die zuhören (69) · Vokabelhinweis (44) · Hausaufgabe (54)
+**Planung:** Bildungsplan und Hauptintention (1, 45) · Prinzip begründet (4) · Vorwissen belegt oder erfragt (56, 73) · Selbstkontrolle und Fehlerkorrektur (41, 48) · Think-Pair-Share (49) · Texte mit vor, während, nach (58) · Auftrag für alle, die zuhören (69) · Vokabelhinweis (44) · Tests und Arbeiten in den zwei Wochen nach der Stunde sind angekündigt und schon erstellt oder als Aufgabe im Dashboard, in der Stunde davor gibt es eine kurze Übung dazu (44) · Hausaufgabe (54)
 
 **Material:** Niveaus nach Profil (13, 14) · Kopfzeile, Schrift, Schreibplatz (38, 55, 61, 62) · keine späteren Termine (60) · Lösung getrennt (19) · AB als pptx, PDF und Design-Seite mit gleichem Inhalt (59, 65) · gleiche Bilder wie auf den Folien (63)
 
