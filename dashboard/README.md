@@ -15,7 +15,7 @@ Ersetze danach in `index.html` den Platzhalter `STEUERZENTRALE_LINK` durch den L
 | Sammlung | Felder |
 | --- | --- |
 | `phases` | `order`, `name`, `status` (Offen, In Arbeit, Wartet auf Lehrkraft, Erledigt) |
-| `tasks` | `who` (lehrkraft oder claude), `text`, `done`, `order`; für Unterricht zusätzlich `group` (Id der Lerngruppe), `date` (Tag der Stunde, JJJJ-MM-TT), `lesson` (z. B. „Stunde 4“) |
+| `tasks` | `who` (lehrkraft oder claude), `text`, `done`, `order`; für Unterricht zusätzlich `group` (Id der Lerngruppe), `date` (Tag der Stunde, JJJJ-MM-TT), `lesson` (z. B. „Stunde 4“); `doneAt` (Zeitpunkt des Abhakens, setzt die Seite selbst) |
 | `decisions` | `question`, `options`, `decision`, `order` |
 | `groups` | `name`, `subject`, `levels`, `book`, `planUrl`, `logUrl`, `pilot`, `order` |
 | `links` | `name`, `where`, `url`, `order` |

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unterrichtsfabrik Dashboard</title>
-<meta name="claude:search" content="Ein Dashboard für die Unterrichtsplanung eines Schulhalbjahres. Es zeigt den Fortschritt in fünf Phasen, Unterrichtsaufgaben als Kalender nach Fach, Datum und Stunde, allgemeine Aufgaben zum Abhaken, offene Entscheidungen, einen Bereich Klassenorganisation (Klassenrat, Ausflüge, Nacharbeiten, Newsletter), Lerngruppen und wo welche Bausteine liegen. Schlichtes Layout in Weiß, Schwarz und Zinnoberrot, ähnlich einem Projekt-Cockpit oder Kanban-Überblick.">
+<meta name="claude:search" content="Ein Dashboard für die Unterrichtsplanung eines Schulhalbjahres. Es zeigt den Fortschritt in fünf Phasen, Unterrichtsaufgaben als Kalender nach Fach, Datum und Stunde, allgemeine Aufgaben zum Abhaken, offene Entscheidungen, einen Bereich Klassenorganisation (Klassenrat, Ausflüge, Nacharbeiten, Newsletter), Lerngruppen und wo welche Bausteine liegen. Ein Rückgängig-Pfeil nimmt die letzten Schritte zurück. Schlichtes Layout in Weiß, Schwarz und Zinnoberrot, ähnlich einem Projekt-Cockpit oder Kanban-Überblick.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +113,7 @@ form.add button,.btn{background:var(--ink);color:var(--bg);border:0;padding:0 16
   <p class="hint">Sortiert nach dem Tag, an dem die Stunde stattfindet.</p>
   <div id="fG" role="group" aria-label="Lerngruppe auswählen"></div>
   <div id="cal"></div>
-  <details><summary>Erledigt <span id="cD"></span></summary><ul class="tasks" id="tD"></ul></details>
+  <details><summary>Erledigt <span id="cD"></span></summary><p class="hint">Zuletzt Abgehaktes steht oben. Haken entfernen öffnet die Aufgabe wieder.</p><ul class="tasks" id="tD"></ul></details>
  </div>
 </section>
 
@@ -234,6 +234,18 @@ form.add button,.btn{background:var(--ink);color:var(--bg);border:0;padding:0 16
  </div>
 </section>
 
+<style>
+#undo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:16px;z-index:9;max-width:min(440px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);padding:8px 18px 8px 12px;min-height:56px;cursor:pointer;text-align:left}
+#undo[hidden]{display:none}
+#undo svg{flex:none}
+#undo b{display:block;line-height:1.25}
+#undo span span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+body.hasUndo #where{padding-bottom:110px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<button type="button" id="undo" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 3 9l5 5"/><path d="M3 9h11a6 6 0 0 1 0 12h-4"/></svg><span><b>Rückgängig</b><span id="undoT"></span></span></button>
+<p id="undoS" class="sr" role="status"></p>
+
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -290,9 +302,9 @@ function drawTasks(){
   $(cnt).textContent=T.length+' offen';
   $(ul).innerHTML=T.length?T.map(t=>row(t,day(t.date)?`<small>${short(t.date)} </small>`:'')).join(''):'<li class="muted" style="padding:11px 2px">Nichts offen.</li>';
  }
- const D=st.tasks.filter(t=>t.done).sort((a,b)=>(b.order||0)-(a.order||0));
+ const D=st.tasks.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)||(b.order||0)-(a.order||0));
  $('cD').textContent=`(${D.length})`;
- $('tD').innerHTML=D.map(t=>row(t,t.who==='claude'?'<small class="by">Claude</small>':'')).join('');
+ $('tD').innerHTML=D.map(t=>row(t,(t.who==='claude'?'<small class="by">Claude</small>':'')+(t.group?`<small class="by">${esc(gName(t.group))}</small>`:''))).join('');
 }
 function drawGroupOpts(){
  const s=$('addG'),v=s.value;
@@ -330,22 +342,50 @@ const draw={klasse:drawKlasse,phases:drawPhases,tasks:drawTasks,decisions:drawDe
 
 function fail(msg){$('status').textContent=msg;}
 
+// Rückgängig: merkt sich die letzten 20 eigenen Schritte in diesem Fenster
+let steps=[];try{steps=JSON.parse(sessionStorage.getItem('undo'))||[];}catch(e){}
+if(!Array.isArray(steps))steps=[];
+let undoing=false;
+function drawUndo(){
+ const l=steps[steps.length-1];
+ $('undo').hidden=!l;document.body.classList.toggle('hasUndo',!!l);
+ $('undoT').textContent=l?l.label:'';
+ try{sessionStorage.setItem('undo',JSON.stringify(steps));}catch(e){}
+}
+function remember(label,path,op,data){steps.push({label,path,op,data});steps=steps.slice(-20);drawUndo();}
+async function undo(){
+ const l=steps[steps.length-1];if(!l||!db||undoing)return;
+ undoing=true;
+ try{
+  const d=db.doc(l.path);
+  if(l.op==='delete')await d.delete();else if(l.op==='set')await d.set(l.data);else await d.update(l.data);
+  steps=steps.filter(x=>x!==l);drawUndo();$('undoS').textContent='Zurückgenommen: '+l.label;
+ }catch(e){$('undoT').textContent='Das hat nicht geklappt. Bitte noch einmal versuchen.';$('undoS').textContent='Rückgängig hat nicht geklappt.';}
+ undoing=false;
+}
+$('undo').addEventListener('click',undo);
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!e.target.closest?.('input:not([type=checkbox]),select,textarea')&&steps.length){e.preventDefault();undo();}});
+drawUndo();
+
 for(const i of ['cal','tS','tC','tD'])$(i).addEventListener('change',onTick);
 $('fG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.g;drawTasks();[...$('fG').children].find(x=>x.dataset.g===filter)?.focus();});
 function onTick(e){
  const id=e.target.dataset.id;if(!id||!db)return;
- db.doc('tasks/'+id).update({done:e.target.checked}).catch(()=>{e.target.checked=!e.target.checked;fail('Speichern hat nicht geklappt. Bitte noch einmal versuchen.');});
+ const on=e.target.checked,o=st.tasks.find(t=>t.id===id)||{};
+ db.doc('tasks/'+id).update({done:on,doneAt:on?Date.now():0}).then(()=>remember((on?'Abgehakt: ':'Wieder geöffnet: ')+(o.text||''),'tasks/'+id,'update',{done:!on,doneAt:on?0:o.doneAt||0})).catch(()=>{e.target.checked=!e.target.checked;fail('Speichern hat nicht geklappt. Bitte noch einmal versuchen.');});
 }
 $('addF').addEventListener('submit',e=>{
  e.preventDefault();
  const v=$('addT').value.trim();if(!v||!db)return;
  const max=Math.max(0,...st.tasks.map(t=>t.order||0));
- db.doc('tasks/s'+Date.now()).set({who:'lehrkraft',text:v,done:false,order:max+1,group:$('addG').value,date:$('addD').value||'',lesson:$('addL').value.trim()}).then(()=>{for(const i of ['addT','addD','addL','addG'])$(i).value='';}).catch(()=>fail('Aufgabe konnte nicht gespeichert werden.'));
+ const nid='tasks/s'+Date.now();
+ db.doc(nid).set({who:'lehrkraft',text:v,done:false,order:max+1,group:$('addG').value,date:$('addD').value||'',lesson:$('addL').value.trim()}).then(()=>{remember('Hinzugefügt: '+v,nid,'delete');for(const i of ['addT','addD','addL','addG'])$(i).value='';}).catch(()=>fail('Aufgabe konnte nicht gespeichert werden.'));
 });
 $('dL').addEventListener('change',e=>{
  const id=e.target.dataset.id;if(!id||!db)return;
  const v=e.target.value.trim();
- db.doc('decisions/'+id).update({decision:v}).then(()=>{const s=$('sv-'+id);if(s)s.textContent='Gespeichert';e.target.parentElement.classList.toggle('set',!!v);}).catch(()=>fail('Entscheidung konnte nicht gespeichert werden.'));
+ const o=st.decisions.find(d=>d.id===id)||{},was=o.decision||'';
+ db.doc('decisions/'+id).update({decision:v}).then(()=>{remember('Entscheidung geändert: '+(o.question||''),'decisions/'+id,'update',{decision:was});const s=$('sv-'+id);if(s)s.textContent='Gespeichert';e.target.parentElement.classList.toggle('set',!!v);}).catch(()=>fail('Entscheidung konnte nicht gespeichert werden.'));
 });
 $('dL').addEventListener('focusout',()=>setTimeout(drawDecisions,50));
 
@@ -353,11 +393,13 @@ const kMsg=t=>{$('kMsg').textContent=t;};
 $('klasse').addEventListener('change',e=>{
  const id=e.target.dataset.id;if(!id||!db)return;
  kMsg('');
- db.doc('klasse/'+id).update({done:e.target.checked}).catch(()=>{e.target.checked=!e.target.checked;kMsg('Speichern hat nicht geklappt. Bitte noch einmal versuchen.');});
+ const on=e.target.checked,o=st.klasse.find(t=>t.id===id)||{};
+ db.doc('klasse/'+id).update({done:on}).then(()=>remember((on?'Abgehakt: ':'Wieder geöffnet: ')+(o.text||''),'klasse/'+id,'update',{done:!on})).catch(()=>{e.target.checked=!e.target.checked;kMsg('Speichern hat nicht geklappt. Bitte noch einmal versuchen.');});
 });
 $('klasse').addEventListener('click',e=>{
  const id=e.target.dataset.del;if(!id||!db)return;
- db.doc('klasse/'+id).delete().then(()=>kMsg('Eintrag gelöscht.')).catch(()=>kMsg('Löschen hat nicht geklappt. Bitte noch einmal versuchen.'));
+ const {id:_,...old}=st.klasse.find(t=>t.id===id)||{};
+ db.doc('klasse/'+id).delete().then(()=>{kMsg('Eintrag gelöscht.');if(old.text)remember('Gelöscht: '+old.text,'klasse/'+id,'set',old);}).catch(()=>kMsg('Löschen hat nicht geklappt. Bitte noch einmal versuchen.'));
 });
 $('klasse').addEventListener('submit',e=>{
  e.preventDefault();
@@ -365,7 +407,7 @@ $('klasse').addEventListener('submit',e=>{
  if(!v){kMsg('Bitte zuerst einen Text eingeben.');T.focus();return;}
  if(!db){kMsg('Die Daten sind gerade nicht erreichbar. Dein Text bleibt stehen.');return;}
  const now=Date.now();
- db.doc('klasse/k'+now).set({area,text:v,due:D.value||'',done:false,order:now}).then(()=>{T.value='';D.value='';kMsg('Gespeichert.');}).catch(()=>kMsg('Eintrag konnte nicht gespeichert werden.'));
+ db.doc('klasse/k'+now).set({area,text:v,due:D.value||'',done:false,order:now}).then(()=>{remember('Hinzugefügt: '+v,'klasse/k'+now,'delete');T.value='';D.value='';kMsg('Gespeichert.');}).catch(()=>kMsg('Eintrag konnte nicht gespeichert werden.'));
 });
 
 async function start(){
