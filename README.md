@@ -22,13 +22,13 @@ Dabei gelten drei Grundsätze:
 
 | Datei | Wofür |
 | --- | --- |
-| [`projektanweisungen.md`](projektanweisungen.md) | 81 Regeln für das Claude-Projekt. Das Herzstück. |
+| [`projektanweisungen.md`](projektanweisungen.md) | 90 Regeln für das Claude-Projekt. Das Herzstück. |
 | [`steuerzentrale.md`](steuerzentrale.md) | Vorlage für das Nachschlage-Dokument: Aufbau, Lerngruppen, Termine |
 | [`klassenorganisation.md`](klassenorganisation.md) | Regeln für Klassenrat, Ausflüge, Newsletter und Nacharbeiten |
 | [`fachmodule/`](fachmodule) | Französisch, Gesellschaft, Geographie, Kunst und eine leere Vorlage |
 | [`vorlagen/`](vorlagen) | Lerngruppenprofil, Stoffverteilungsplan, Logbuch, Verlaufsplan, interkultureller Kalender |
-| [`skills/`](skills) | Abläufe für Claude: Halbjahresplan, Stundenpaket, Leistungsnachweis, Prüfstation, Reflexion, Klassenpost, Rückblick |
-| [`dashboard/`](dashboard) | Übersichtsseite für Aufgaben, Entscheidungen, Lerngruppen und Klassenorganisation |
+| [`skills/`](skills) | Abläufe für Claude: Halbjahresplan, Arbeitsplan, Stundenpaket, Materialsichtung, Leistungsnachweis, Prüfstation, Reflexion, Klassenpost, Was ist offen?, Rückblick |
+| [`dashboard/`](dashboard) | Übersichtsseite für Aufgaben, Entscheidungen, Lerngruppen und Klassenorganisation, mit Rückgängig-Pfeil |
 
 ## So wird es eingerichtet
 

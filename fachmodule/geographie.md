@@ -9,6 +9,16 @@ Noch kein ausgearbeitetes Fachmodul, sondern die bisher vereinbarten Orientierun
 - **„Denken lernen mit Geographie“** als Methodenfundus.
 - Bezug: Bildungsplan, aktuelle Bildungsstandards, Fachoperatoren; in der Oberstufe die Abiturvorgaben (in Hamburg das A-Heft).
 
+## Lernprodukte und Denkmethoden
+
+Gilt auch für Gesellschaft (Regel 86). In jeder Stundenplanung:
+
+1. Der Verlaufsplan nennt das Lernprodukt, das Basiskonzept und die geübte Denkstrategie.
+2. Eine Methode (z. B. das Lebensliniendiagramm) wird gewählt, wenn sie zur Leitfrage passt, nicht in jeder Stunde.
+3. Die Aufgabe lässt mehrere begründete Lösungen zu. Bewertet wird die Begründung.
+4. Am Ende sprechen die Schüler:innen über das Produkt: „Was ist das Thema?“ und „Wie ist dieses Lernergebnis entstanden?“
+5. Bevor Material selbst erstellt wird, nach dem passenden Aufgabenbeispiel in den Methodenbüchern fragen.
+
 ## Stunde
 
 - Eine Leitfrage je Stunde, kleine Schritte mit Selbstkontrolle.
