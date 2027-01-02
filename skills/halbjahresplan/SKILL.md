@@ -15,6 +15,7 @@ Suche zuerst Profil, Übergabe, Curriculum und Fachmodul in den Projektdateien. 
 
 - **Rahmen:** Tage, Zeiten, Stundenlänge, Größe, Niveaus, Bewertungsart, Notenschlüssel
 - **Stand:** Was ist behandelt, was offen, wo wurde vom Curriculum abgewichen (73)?
+- **Lernausgangslage:** Wie vertraut sind Fach, Arbeits- und Klausurformate, Operatoren, Atlas oder Hilfsmittel und Fachsprache? Ohne diese Angaben entsteht nur eine grobe Aufteilung, kein Feinplan.
 - **Material:** Was liegt den Schüler:innen vor, welche Lizenzen (21), welche eigenen Unterlagen und Muster gibt es?
 - **Termine:** Klassenarbeiten und Klausuren (74), Ausflüge, Fernunterricht, Ausfall
 - **Wünsche:** Schwerpunkte, Rituale, Vorgaben für Folien und Kopfzeile (39)
@@ -28,6 +29,8 @@ Fertig, wenn Stand und Termine von der Lehrkraft bestätigt sind. Offenes steht 
 Liste alle Unterrichtstermine des Halbjahrs aus Stundenplan und Ferien. Ziehe Feiertage, Ausflüge und zentrale Termine ab und nenne die verbleibende Zahl. Plane Puffer ein, als Richtwert ein Zehntel der Stunden, und verteile ihn. Nummeriere die Stunden, damit der Plan bei einem neuen Stundenplan übertragbar bleibt.
 
 ## 3. Schwerpunkte abstimmen
+
+Sichte vor der groben Verteilung die eigenen Ordner der Lehrkraft aus dem Vorjahr zum Thema. Vergleiche, wie weit die Klasse damals bis zur Arbeit kam, und nenne je Block das vorhandene Material.
 
 Zeige der Lehrkraft **vor** dem Feinplan die grobe Verteilung: Einheiten mit Stundenzahl, Ziel oder Lernprodukt je Einheit, Lage der Arbeiten, und was entfällt, wenn die Zeit nicht reicht. Gib zu jeder echten Wahl eine Empfehlung mit Grund. Weiter geht es mit dem Ja der Lehrkraft (36).
 

@@ -1,5 +1,5 @@
 ---
-name: "stundenpaket"
+name: stundenpaket
 description: "Plant eine Unterrichtsstunde und erstellt Verlaufsplan, Arbeitsblatt, Lösung und Präsentation. Nutzen bei „plane Stunde …“, „Stundenpaket“ oder /stundenpaket."
 ---
 
@@ -13,14 +13,17 @@ Die Zahlen in Klammern sind Regelnummern; der Wortlaut steht in den Projektanwei
 
 Lies Fachmodul, Profil der Lerngruppe, die Zeile der Stunde im Stoffverteilungsplan, das Logbuch und im Dashboard die Aufgaben der Lerngruppe. Sieh dir das letzte Stundenpaket an: Es ist das Muster für Layout und Dateinamen.
 
+Suche danach selbst nach Material zum Thema (82): im Stoffverteilungsplan, in den Projektdateien, in anderen Threads und in seriösen, aktuellen Quellen. Notiere zu jedem Fund die Quelle.
+
 Stelle dann der Lehrkraft in **einer** Nachricht die Fragen, deren Antwort dort fehlt (39, 56, 73):
 
 - Was hat stattgefunden, was ist offen geblieben?
-- Welches eigene Material oder Muster gibt es zum Thema?
+- Welches eigene Material oder Muster gibt es noch zum Thema? Nenne in der Frage, was du schon gefunden hast.
+- Von welchen Seiten aus Buch, Heft oder Zeitschrift kann die Lehrkraft Screenshots schicken? Nenne Werk und Seite. Aus diesen Screenshots darfst du abschreiben, mit Quelle am Material (22).
 - Gibt es Wünsche oder Impulse für diese Stunde?
 - Wie groß sind Klasse und Gruppen? Welche Beobachtungen sollen hinein?
 
-Sichte genanntes Material, bevor du etwas entwirfst. Für die erste Stunde einer Lerngruppe kommen die Vorgaben zu Folien, Kopfzeile und Ritualen dazu.
+Sichte genanntes Material, bevor du etwas entwirfst. Für die erste Stunde einer Lerngruppe kommen dazu: die Vorgaben zu Folienanfang, Startklar-Zeit, Kopfzeile und Ritualen, die Frage, welches Buch die Klasse hat, und Wünsche für Fälle aus ihrem Alltag.
 
 Fertig, wenn für jeden vorausgesetzten Inhalt feststeht, woher die Klasse ihn kennt.
 
@@ -45,7 +48,7 @@ Reihenfolge: Arbeitsblatt, Lösung, Präsentation. So übernehmen die Folien Num
 - **Buch und Arbeitsheft:** mit Seite und Aufgabe nennen, Ausschnitte nach 22 und 66.
 - **Wordwall:** Auftrag an die Lehrkraft nach 57 und 68.
 
-Lege die Dateien im Stundenordner der Lerngruppe ab, Namen wie im letzten Paket, neue Fassung als `_v2`. Zum Arbeitsblatt gehören pptx, PDF und Design-Seite (59, 65).
+Lege die Dateien im Stundenordner der Lerngruppe ab, Namen wie im letzten Paket, neue Fassung als `_v2`, die ältere kommt in den Unterordner `alt` (89). Zum Arbeitsblatt gehören pptx, PDF und Design-Seite (59, 65).
 
 ## 4. Prüfen
 
@@ -55,4 +58,4 @@ Starte den Skill `pruefstation` mit dem ganzen Paket. Fertig ist das Paket, wenn
 
 Antworte im Thread der Lerngruppe, unter 150 Wörter: Idee der Stunde in einem Satz, was die Lehrkraft entscheiden soll, was zu kopieren, anzulegen oder mitzubringen ist. Hänge alle gültigen Dateien an und bitte um die Freigabe.
 
-Trage Freigabe und Kopierauftrag ins Dashboard ein, mit Datum und Stunde. Weicht die Stunde vom Stoffverteilungsplan ab, kommt die Änderung mit Grund ins Logbuch (34).
+Gibt die Lehrkraft das Paket frei, lege alle gültigen Dateien in derselben Antwort in `[Cloud-Ordner]` und in den Projektdateien ab und nenne den Ordner (90). Trage Freigabe und Kopierauftrag ins Dashboard ein, mit Datum und Stunde. Weicht die Stunde vom Stoffverteilungsplan ab, kommt die Änderung mit Grund ins Logbuch (34).
